@@ -114,3 +114,20 @@ private fun KitCardPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitRatingBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                KitRatingBar(rating = 3, onRatingChange = {})
+                KitRatingBar(rating = 5, onRatingChange = {})
+                KitRatingBar(rating = 0, onRatingChange = {})
+            }
+        }
+    }
+}

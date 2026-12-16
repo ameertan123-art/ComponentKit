@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
+import com.example.componentkit.ui.components.KitRatingBar
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
@@ -37,6 +40,7 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var rating by rememberSaveable { mutableIntStateOf(0) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -84,6 +88,22 @@ fun ComponentShowcaseScreen(
                 trailing = { StatusChip(status) }
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+            }
+
+            HorizontalDivider()
+
+            // rating bar
+            Text("Your rating", style = MaterialTheme.typography.titleMedium)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                KitRatingBar(rating = rating, onRatingChange = { rating = it })
+                Text(
+                    text = if (rating == 0) "Tap a star to rate" else "$rating / 5",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
